@@ -1,0 +1,323 @@
+{
+  "info": {
+    "_postman_id": "exotiveg-testing-starter",
+    "name": "ExotiVeg API Test Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Starter collection for testing ExotiVeg local PHP endpoints. Add form parameters and export the completed collection after testing."
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Product Listing",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost/ExotiVeg/products.php"
+          }
+        },
+        {
+          "name": "Search Products - Broccoli",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/ExotiVeg/products.php?search=Broccoli",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "ExotiVeg",
+                "products.php"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Broccoli"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search - No Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/ExotiVeg/products.php?search=NonexistentVegetable123",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "ExotiVeg",
+                "products.php"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "NonexistentVegetable123"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Category Filter - ID 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/ExotiVeg/products.php?category=2",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "ExotiVeg",
+                "products.php"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registration",
+      "item": [
+        {
+          "name": "Valid Registration - configure form body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "<test name>"
+                },
+                {
+                  "key": "email",
+                  "value": "<test email>"
+                },
+                {
+                  "key": "phone",
+                  "value": "<test phone>"
+                },
+                {
+                  "key": "password",
+                  "value": "<test password>",
+                  "type": "text"
+                },
+                {
+                  "key": "confirm_password",
+                  "value": "<matching password>",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "http://localhost/ExotiVeg/register.php"
+          }
+        },
+        {
+          "name": "Duplicate Email - configure form body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "<test name>"
+                },
+                {
+                  "key": "email",
+                  "value": "<existing test email>"
+                },
+                {
+                  "key": "phone",
+                  "value": "<test phone>"
+                },
+                {
+                  "key": "password",
+                  "value": "<test password>",
+                  "type": "text"
+                },
+                {
+                  "key": "confirm_password",
+                  "value": "<matching password>",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "http://localhost/ExotiVeg/register.php"
+          }
+        },
+        {
+          "name": "Mismatched Passwords - configure form body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "<test name>"
+                },
+                {
+                  "key": "email",
+                  "value": "<new test email>"
+                },
+                {
+                  "key": "phone",
+                  "value": "<test phone>"
+                },
+                {
+                  "key": "password",
+                  "value": "<test password>",
+                  "type": "text"
+                },
+                {
+                  "key": "confirm_password",
+                  "value": "<different password>",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "http://localhost/ExotiVeg/register.php"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Login and Logout",
+      "item": [
+        {
+          "name": "Valid Login - configure form body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "<registered test email>"
+                },
+                {
+                  "key": "password",
+                  "value": "<test password>",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "http://localhost/ExotiVeg/login.php"
+          }
+        },
+        {
+          "name": "Invalid Login - configure form body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "<registered test email>"
+                },
+                {
+                  "key": "password",
+                  "value": "<incorrect password>",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "http://localhost/ExotiVeg/login.php"
+          }
+        },
+        {
+          "name": "Empty Password - configure form body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "<registered test email>"
+                },
+                {
+                  "key": "password",
+                  "value": ""
+                }
+              ]
+            },
+            "url": "http://localhost/ExotiVeg/login.php"
+          }
+        },
+        {
+          "name": "Empty Email - configure form body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": ""
+                },
+                {
+                  "key": "password",
+                  "value": "<test password>",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "http://localhost/ExotiVeg/login.php"
+          }
+        },
+        {
+          "name": "Empty Credentials - configure form body",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": ""
+                },
+                {
+                  "key": "password",
+                  "value": ""
+                }
+              ]
+            },
+            "url": "http://localhost/ExotiVeg/login.php"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost/ExotiVeg/logout.php"
+          }
+        }
+      ]
+    }
+  ]
+}

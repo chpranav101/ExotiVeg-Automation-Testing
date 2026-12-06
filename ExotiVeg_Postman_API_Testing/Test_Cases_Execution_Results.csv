@@ -1,0 +1,15 @@
+Test Case ID,Scenario,Expected Result,Actual Result,Status,Evidence / Notes
+EXO-API-001,GET product listing,Products page responds and displays products,HTTP 200; page loaded,PASS,
+EXO-API-002,Search for Broccoli,Matching product is returned,Broccoli returned,PASS,
+EXO-API-003,Search for nonexistent product,No matching products; graceful response,HTTP 200; zero products,PASS,
+EXO-API-004,Filter by category ID 2,Products in selected category are returned,User confirmed expected category results,PASS,
+EXO-API-005,Register with valid details,Account registration succeeds,HTTP 200; success message,PASS,
+EXO-API-006,Register with duplicate email,Duplicate registration is rejected,HTTP 200; “An account with this email already exists.”,PASS,
+EXO-API-007,Register with mismatched passwords,Validation rejects mismatch,HTTP 200; “Passwords do not match.”,PASS,
+EXO-API-008,Login with valid credentials,Login succeeds / authenticated session established,HTTP 200; reported successful,PASS,Confirm session cookie in saved request if needed
+EXO-API-009,Login with incorrect password,Login is rejected,HTTP 200; “Invalid email or password.”,PASS,
+EXO-API-010,Login with empty password,Required-field validation appears,HTTP 200; “Please enter your email and password.”,PASS,
+EXO-API-011,Login with empty email,Required-field validation appears,HTTP 200; “Please enter your email and password.”,PASS,
+EXO-API-012,Login with both fields empty,Required-field validation appears,HTTP 200; “Please enter your email and password.”,PASS,
+EXO-API-013,Logout,Session is ended,HTTP 200,PASS,
+EXO-API-014,Access protected page after logout,Unauthenticated user is redirected to login,Redirect to login confirmed,PASS,
